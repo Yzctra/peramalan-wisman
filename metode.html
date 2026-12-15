@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metode | Peramalan Wisman Indonesia</title>
+  <meta name="description" content="Cara kerja model Random Forest untuk meramal kedatangan wisman dan batasannya.">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1030'/%3E%3Cpath d='M16 5l2.6 7.4L26 15l-7.4 2.6L16 25l-2.6-7.4L6 15l7.4-2.6z' fill='%23ffb86b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a class="brand" href="index.html" aria-label="Peramalan Wisman, ke beranda">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M16 3l3 8.4L28 14.5l-9 3.1L16 29l-3-11.4L4 14.5l9-3.1z" fill="#ffb86b"/></svg>
+        <span>Peramalan Wisman</span>
+      </a>
+      <nav aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="data.html">Data</a>
+        <a href="studio.html">Studio ramalan</a>
+        <a href="metode.html" aria-current="page">Metode</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="atas">
+    <section id="metode" class="section wrap">
+      <div class="section__head">
+        <h2>Cara kerja dan batasannya</h2>
+      </div>
+      <div class="method">
+        <ol class="steps">
+          <li>
+            <h3>Data diubah jadi fitur</h3>
+            <p>Untuk setiap bulan, model diberi bulannya (supaya paham musim ramai), angka 1, 2, 3, dan 12 bulan sebelumnya, serta rata-rata 3 bulan terakhir. Semuanya dibandingkan dengan rata-rata 12 bulan terakhir, jadi model belajar pola musiman sekaligus mengikuti arah tren.</p>
+          </li>
+          <li>
+            <h3>Banyak pohon keputusan dilatih</h3>
+            <p>Setiap pohon melihat contekan data yang diacak sendiri dan memilih pertanyaan terbaik untuk membagi data, misalnya “apakah bulan ini Juli atau Agustus?”. Pohon yang berbeda-beda menghasilkan tebakan yang berbeda-beda.</p>
+          </li>
+          <li>
+            <h3>Tebakan dirata-rata, bulan demi bulan</h3>
+            <p>Ramalan bulan pertama dipakai sebagai “bulan lalu” untuk bulan kedua, dan seterusnya. Proses ini diulang dengan 5 kumpulan pohon yang berbeda, lalu hasilnya dirata-rata supaya tidak bergantung pada satu kali acakan.</p>
+          </li>
+        </ol>
+        <div class="notes">
+          <h3>Yang perlu diketahui</h3>
+          <ul>
+            <li>Data ini menghitung <strong>kedatangan di pintu masuk</strong>, bukan kunjungan ke objek wisata tertentu.</li>
+            <li>Data 2020 sampai 2022 dipengaruhi pandemi. Model belajar dari masa pemulihan, jadi ramalan cenderung mengikuti momentum pemulihan itu.</li>
+            <li>Random Forest tidak bisa menebak nilai jauh di luar yang pernah dilihatnya, dan galat menumpuk makin jauh bulan yang diramal. Percayai bulan-bulan awal lebih dari bulan-bulan akhir.</li>
+            <li>Nilai MAPE di bawah 10% biasanya dianggap sangat akurat, 10 sampai 20% baik, 20 sampai 50% cukup, dan di atas 50% kurang (kriteria Lewis, 1982).</li>
+            <li>Ramalan ini alat belajar, bukan dasar keputusan investasi.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <p>Tugas mata kuliah Peramalan Bisnis. Data: Badan Pusat Statistik (BPS). Model: Random Forest yang ditulis dari nol dalam JavaScript.</p>
+      <p class="muted">Isi nama kelompok dan anggota di sini.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

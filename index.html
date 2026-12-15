@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peramalan Wisman Indonesia</title>
+  <meta name="description" content="Ramalan jumlah kedatangan wisatawan mancanegara ke Indonesia per bulan dengan Random Forest. Semua perhitungan berjalan di browser.">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1030'/%3E%3Cpath d='M16 5l2.6 7.4L26 15l-7.4 2.6L16 25l-2.6-7.4L6 15l7.4-2.6z' fill='%23ffb86b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a class="brand" href="index.html" aria-label="Peramalan Wisman, ke beranda">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M16 3l3 8.4L28 14.5l-9 3.1L16 29l-3-11.4L4 14.5l9-3.1z" fill="#ffb86b"/></svg>
+        <span>Peramalan Wisman</span>
+      </a>
+      <nav aria-label="Navigasi utama">
+        <a href="index.html" aria-current="page">Beranda</a>
+        <a href="data.html">Data</a>
+        <a href="studio.html">Studio ramalan</a>
+        <a href="metode.html">Metode</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="atas">
+    <section class="hero wrap">
+      <div class="hero__top">
+      <h1>Berapa wisatawan asing yang akan tiba di Indonesia bulan depan?</h1>
+      <div class="hero__side">
+      <p class="hero__lead">Model Random Forest belajar dari kedatangan wisatawan mancanegara per bulan (data BPS) lalu meramalkan hingga 24 bulan ke depan. Hitungannya berjalan langsung di browser kamu, jadi setiap pengaturan yang diubah langsung menghasilkan ramalan baru.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="studio.html">Mulai meramal</a>
+        <a class="btn btn--ghost" href="data.html">Lihat datanya</a>
+      </div>
+      </div>
+      </div>
+
+      <figure class="sky-panel panel" aria-labelledby="skycap">
+        <figcaption id="skycap">
+          <span>Setiap titik adalah satu bulan kedatangan wisman</span>
+          <span class="key"><i class="key__dot key__dot--ice"></i>Data BPS <i class="key__dot key__dot--nova"></i>Ramalan</span>
+        </figcaption>
+        <div id="constellation" class="sky-panel__chart"></div>
+        <div class="chip" id="heroChip" hidden>
+          <small>Ramalan bulan depan</small>
+          <strong id="heroNext">–</strong>
+          <span id="heroNextLabel"></span>
+        </div>
+      </figure>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <p>Tugas mata kuliah Peramalan Bisnis. Data: Badan Pusat Statistik (BPS). Model: Random Forest yang ditulis dari nol dalam JavaScript.</p>
+      <p class="muted">Isi nama kelompok dan anggota di sini.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/rf.js"></script>
+  <script src="js/forecast.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

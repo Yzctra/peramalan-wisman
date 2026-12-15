@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio ramalan | Peramalan Wisman Indonesia</title>
+  <meta name="description" content="Atur model Random Forest dan lihat ramalan kedatangan wisman beserta tingkat akurasinya.">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1030'/%3E%3Cpath d='M16 5l2.6 7.4L26 15l-7.4 2.6L16 25l-2.6-7.4L6 15l7.4-2.6z' fill='%23ffb86b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a class="brand" href="index.html" aria-label="Peramalan Wisman, ke beranda">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M16 3l3 8.4L28 14.5l-9 3.1L16 29l-3-11.4L4 14.5l9-3.1z" fill="#ffb86b"/></svg>
+        <span>Peramalan Wisman</span>
+      </a>
+      <nav aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="data.html">Data</a>
+        <a href="studio.html" aria-current="page">Studio ramalan</a>
+        <a href="metode.html">Metode</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="atas">
+    <section id="studio" class="section wrap">
+      <div class="section__head">
+        <h2>Studio ramalan</h2>
+        <p>Atur modelnya di kiri. Ramalan dan tingkat akurasinya diperbarui otomatis.</p>
+      </div>
+
+      <div class="studio">
+        <form class="panel panel--sunk pad controls" id="controls" onsubmit="return false" aria-label="Pengaturan model">
+          <div class="field">
+            <label for="horizon">Bulan yang diramal <output id="horizonVal">12</output></label>
+            <input type="range" id="horizon" min="1" max="24" step="1" value="12">
+          </div>
+          <div class="field">
+            <label for="start">Data latih mulai dari</label>
+            <select id="start"></select>
+            <p class="hint" id="startHint">Data 2020 tetap dipakai sebagai nilai “bulan lalu” untuk awal 2021.</p>
+          </div>
+          <div class="field">
+            <label for="trees">Jumlah pohon <output id="treesVal">200</output></label>
+            <input type="range" id="trees" min="50" max="500" step="10" value="200">
+            <p class="hint">Lebih banyak pohon membuat hasil lebih stabil, tapi hitungannya sedikit lebih lama.</p>
+          </div>
+          <div class="field">
+            <label for="depth">Kedalaman maksimum pohon <output id="depthVal">8</output></label>
+            <input type="range" id="depth" min="2" max="14" step="1" value="8">
+            <p class="hint">Terlalu dalam membuat model menghafal data, bukan belajar polanya.</p>
+          </div>
+          <div class="field">
+            <label for="leaf">Minimum data per daun <output id="leafVal">2</output></label>
+            <input type="range" id="leaf" min="1" max="10" step="1" value="2">
+          </div>
+          <div class="field field--switch">
+            <input type="checkbox" id="covid" role="switch">
+            <label for="covid">Tandai masa COVID-19 sebagai fitur<span class="hint">Maret 2020 sampai Desember 2022.</span></label>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn--ghost btn--sm" id="btnReset">Atur ulang</button>
+            <label class="btn btn--ghost btn--sm" for="fileInput" tabindex="0" id="uploadLabel">Unggah data sendiri</label>
+            <input type="file" id="fileInput" accept=".csv,text/csv" hidden>
+          </div>
+          <p class="hint">Format CSV: kolom pertama tanggal (contoh 2024-01), kolom kedua jumlah. Minimal 36 bulan. Lihat contoh di data/dataset.csv.</p>
+        </form>
+
+        <div class="results">
+          <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+
+          <div class="panel chart-panel">
+            <div class="chart-panel__top">
+              <div>
+                <h3>Data, uji mundur, dan ramalan</h3>
+                <p class="muted" id="datasetInfo"></p>
+              </div>
+              <ul class="legend" aria-label="Keterangan garis">
+                <li><i style="background:#bfe0ff"></i>Data BPS</li>
+                <li><i class="dash" style="--c:#9b8cff"></i>Uji mundur</li>
+                <li><i class="dash" style="--c:#ffb86b"></i>Ramalan</li>
+              </ul>
+            </div>
+            <div id="chart" class="chart"></div>
+            <p class="hint chart-note">Area oranye adalah sebaran prediksi antar pohon (persentil 10 sampai 90), bukan selang kepercayaan statistik.</p>
+          </div>
+
+          <div class="metrics panel panel--flat" id="metrics" aria-live="polite">
+            <div class="metric">
+              <span class="metric__k">Selisih rata-rata (MAPE)</span>
+              <strong id="mMape">–</strong>
+              <span class="metric__s" id="mMapeNote"></span>
+            </div>
+            <div class="metric">
+              <span class="metric__k">Pembanding: sama dengan tahun lalu</span>
+              <strong id="mNaive">–</strong>
+              <span class="metric__s" id="mNaiveNote"></span>
+            </div>
+            <div class="metric">
+              <span class="metric__k">Kesalahan rata-rata (MAE)</span>
+              <strong id="mMae">–</strong>
+              <span class="metric__s">orang per bulan</span>
+            </div>
+            <div class="metric">
+              <span class="metric__k">Akar kesalahan kuadrat (RMSE)</span>
+              <strong id="mRmse">–</strong>
+              <span class="metric__s">orang per bulan</span>
+            </div>
+          </div>
+
+          <div class="two">
+            <div class="panel panel--flat pad">
+              <div class="row-between">
+                <h3>Hasil ramalan</h3>
+                <button type="button" class="btn btn--primary btn--sm" id="btnDownload">Unduh hasil (CSV)</button>
+              </div>
+              <div class="table-scroll table-scroll--short" tabindex="0" role="region" aria-label="Tabel hasil ramalan">
+                <table id="fcTable">
+                  <thead><tr><th>Bulan</th><th class="num">Ramalan</th><th class="num">Sebaran pohon</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="panel panel--flat pad">
+              <h3>Apa yang paling menentukan?</h3>
+              <p class="muted">Seberapa besar tiap faktor dipakai pohon untuk memisahkan data.</p>
+              <ol class="bars" id="importance"></ol>
+            </div>
+          </div>
+
+          <details class="panel panel--sunk pad backtest">
+            <summary>Lihat uji mundur 12 bulan terakhir</summary>
+            <p class="muted">Model ditutup matanya dari 12 bulan terakhir, lalu diminta menebaknya. Hasil tebakan dibandingkan dengan angka sebenarnya.</p>
+            <div class="table-scroll table-scroll--short" tabindex="0" role="region" aria-label="Tabel uji mundur">
+              <table id="btTable">
+                <thead><tr><th>Bulan</th><th class="num">Sebenarnya</th><th class="num">Random Forest</th><th class="num">Selisih</th><th class="num">Tahun lalu</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <p>Tugas mata kuliah Peramalan Bisnis. Data: Badan Pusat Statistik (BPS). Model: Random Forest yang ditulis dari nol dalam JavaScript.</p>
+      <p class="muted">Isi nama kelompok dan anggota di sini.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/rf.js"></script>
+  <script src="js/forecast.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

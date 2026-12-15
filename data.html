@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data | Peramalan Wisman Indonesia</title>
+  <meta name="description" content="Data bulanan kedatangan wisatawan mancanegara ke Indonesia (BPS), pola musiman, dan tabel lengkap.">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1030'/%3E%3Cpath d='M16 5l2.6 7.4L26 15l-7.4 2.6L16 25l-2.6-7.4L6 15l7.4-2.6z' fill='%23ffb86b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a class="brand" href="index.html" aria-label="Peramalan Wisman, ke beranda">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M16 3l3 8.4L28 14.5l-9 3.1L16 29l-3-11.4L4 14.5l9-3.1z" fill="#ffb86b"/></svg>
+        <span>Peramalan Wisman</span>
+      </a>
+      <nav aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="data.html" aria-current="page">Data</a>
+        <a href="studio.html">Studio ramalan</a>
+        <a href="metode.html">Metode</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="atas">
+    <section id="data" class="section wrap">
+      <div class="section__head">
+        <h2>Data yang dipakai</h2>
+        <p id="dataLead">Jumlah kunjungan wisatawan mancanegara per bulan ke Indonesia, dijumlahkan dari semua pintu masuk (bandara, pelabuhan, dan perbatasan darat). Sumber: Badan Pusat Statistik.</p>
+      </div>
+
+      <dl class="facts" id="facts"></dl>
+
+      <div class="data-grid">
+        <div class="panel panel--flat pad">
+          <h3>Bulan mana yang paling ramai?</h3>
+          <p class="muted" id="seasonNote"></p>
+          <div id="season" class="season"></div>
+        </div>
+        <div class="panel panel--sunk pad">
+          <h3>Tabel data</h3>
+          <p class="muted">Gulir untuk melihat semua bulan. Angka dalam orang.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Tabel data bulanan">
+            <table id="dataTable"><thead></thead><tbody></tbody></table>
+          </div>
+          <a class="link" href="data/dataset.csv" download>Unduh data (CSV)</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <p>Tugas mata kuliah Peramalan Bisnis. Data: Badan Pusat Statistik (BPS). Model: Random Forest yang ditulis dari nol dalam JavaScript.</p>
+      <p class="muted">Isi nama kelompok dan anggota di sini.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/forecast.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
